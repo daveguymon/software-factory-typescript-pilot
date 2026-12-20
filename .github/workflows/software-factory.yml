@@ -25,7 +25,12 @@ jobs:
           FACTORY_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           [[ "$FACTORY_BASE" =~ ^[0-9a-f]{40}$ ]]
-          wheel=software_factory-1.0.0-py3-none-any.whl
+          release=1.0.0
+          if git cat-file -e "$FACTORY_BASE:.factory/release" 2>/dev/null; then
+            release=$(git show "$FACTORY_BASE:.factory/release")
+          fi
+          [[ "$release" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          wheel="software_factory-${release}-py3-none-any.whl"
           git show "$FACTORY_BASE:.factory/$wheel" > "$RUNNER_TEMP/$wheel"
           python3 -m venv "$RUNNER_TEMP/factory-cli"
           "$RUNNER_TEMP/factory-cli/bin/pip" install -- "$RUNNER_TEMP/$wheel"
