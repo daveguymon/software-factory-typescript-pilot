@@ -1,0 +1,41 @@
+schema_version: 1
+factory_version: "1.0.0"
+
+context:
+  - path: AGENTS.md
+    scope: "."
+    required: true
+  - path: src/AGENTS.md
+    scope: src
+    required: true
+
+setup:
+  - argv: [npm, ci]
+    cwd: "."
+    timeout_seconds: 300
+
+checks:
+  lint:
+    argv: [npm, run, lint]
+    cwd: "."
+    timeout_seconds: 120
+    stages: [pre_pr, pull_request]
+    blocking: true
+  typecheck:
+    argv: [npm, run, typecheck]
+    cwd: "."
+    timeout_seconds: 120
+    stages: [pre_pr, pull_request]
+    blocking: true
+  test:
+    argv: [npm, run, test]
+    cwd: "."
+    timeout_seconds: 300
+    stages: [pre_pr, pull_request]
+    blocking: true
+  build:
+    argv: [npm, run, build]
+    cwd: "."
+    timeout_seconds: 300
+    stages: [pull_request]
+    blocking: true
